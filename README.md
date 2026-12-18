@@ -3,7 +3,7 @@
 **Team:** Logan Ribarich and Arina Vetrova  
 **Start Here:** [ME 4305 Project Page](https://l0g007.github.io/ME-4305-ROMI/index.html) · [Diagrams and Evidence](https://l0g007.github.io/ME-4305-ROMI/evidence/index.html) · [Demonstration Videos](https://l0g007.github.io/ME-4305-ROMI/evidence/index.html#demonstration-videos)
 
-WHEELSON built an untethered Romi for the ME 4305 final course. It follows tape with an infrared array, estimates its position from wheel encoders and IMU heading, and uses a physical bumper to detect the garage wall. The course coordinator assigns one maneuver at a time, while two velocity controllers regulate the wheels.
+WHEELSON is an untethered Romi for the ME 4305 final course. It follows tape with an infrared array, estimates its position from wheel encoders and IMU heading, and uses a physical bumper to detect the garage wall. The course coordinator assigns one maneuver at a time, while two velocity controllers regulate the wheels.
 
 ## Demonstration Videos
 
