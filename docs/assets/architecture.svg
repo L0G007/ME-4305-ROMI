@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 377" role="img" aria-labelledby="title desc" width="1100" height="377">
+<title id="title">Romi feedback and task ownership</title><desc id="desc">Encoders, IMU, tape and bumper form inputs. GPS owns the route, SharedData grants one task the wheel requests, and the chosen motion behavior feeds both PI loops. PWM moves the robot and sensors update the next control cycle. The paired wheel and wall tasks target 10 ms; pose and steering target 20 ms.</desc>
+<style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.label{fill:#18293a;font-weight:700}.sub{fill:#455665}.mono{font-family:ui-monospace,monospace}.pin{paint-order:stroke;stroke:#f8faf6;stroke-width:4px;stroke-linejoin:round}</style>
+<rect width="1100" height="377" fill="#f8faf6"/>
+ <defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#314b59"/></marker><marker id="orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#a75b22"/></marker></defs>
+<text x="43" y="40" font-size="16" class="label mono" text-anchor="start">SENSORS → TASK OWNERSHIP → WHEEL CONTROL</text>
+<rect x="43" y="68" width="225" height="161" rx="18" fill="#eef3ee" stroke="#c5d7c9"/><text x="59" y="94" font-size="13" class="label mono" text-anchor="start">01  /  MEASURE</text>
+<text x="59" y="126" font-size="20" class="label" text-anchor="start">Encoders + IMU</text>
+<text x="59" y="149" font-size="14" class="sub" text-anchor="start">Wheel travel and heading</text>
+<text x="59" y="183" font-size="16" class="label" text-anchor="start">Tape + wall contact</text>
+<text x="59" y="206" font-size="14" class="sub" text-anchor="start">Local cues</text>
+<rect x="303" y="68" width="225" height="161" rx="18" fill="#eef3ee" stroke="#c5d7c9"/><text x="319" y="94" font-size="13" class="label mono" text-anchor="start">02  /  REQUEST</text>
+<text x="319" y="126" font-size="20" class="label" text-anchor="start">Pose + route</text>
+<text x="319" y="149" font-size="14" class="sub" text-anchor="start">GPS.py</text>
+<text x="319" y="183" font-size="16" class="label" text-anchor="start">One active behavior</text>
+<text x="319" y="206" font-size="14" class="sub" text-anchor="start">SharedData</text>
+<rect x="563" y="68" width="225" height="161" rx="18" fill="#eef3ee" stroke="#c5d7c9"/><text x="579" y="94" font-size="13" class="label mono" text-anchor="start">03  /  STEER</text>
+<text x="579" y="126" font-size="20" class="label" text-anchor="start">Motion behavior</text>
+<text x="579" y="149" font-size="14" class="sub" text-anchor="start">Tape, straight or turn</text>
+<text x="579" y="183" font-size="16" class="label" text-anchor="start">Two wheel requests</text>
+<text x="579" y="206" font-size="14" class="sub" text-anchor="start">rad/s setpoints</text>
+<rect x="823" y="68" width="225" height="161" rx="18" fill="#eef3ee" stroke="#c5d7c9"/><text x="839" y="94" font-size="13" class="label mono" text-anchor="start">04  /  ACTUATE</text>
+<text x="839" y="126" font-size="20" class="label" text-anchor="start">Wheel PI + drivers</text>
+<text x="839" y="149" font-size="14" class="sub" text-anchor="start">Estimate or filtered rate</text>
+<text x="839" y="183" font-size="16" class="label" text-anchor="start">PWM + direction</text>
+<text x="839" y="206" font-size="14" class="sub" text-anchor="start">Romi wheel motion</text>
+<path d="M272 147h26" stroke="#314b59" stroke-width="2.4" marker-end="url(#arr)"/><path d="M532 147h26" stroke="#314b59" stroke-width="2.4" marker-end="url(#arr)"/><path d="M792 147h26" stroke="#314b59" stroke-width="2.4" marker-end="url(#arr)"/><path d="M936 236v22H155v-22" stroke="#314b59" stroke-width="2.2" fill="none" marker-end="url(#arr)"/><text x="546" y="284" font-size="15" class="label" text-anchor="middle">Encoder feedback and new IMU readings close the physical loop</text>
+<rect x="43" y="307" width="1005" height="43" rx="9" fill="#dcebe2"/><text x="63" y="334" font-size="13" class="label mono" text-anchor="start">COTASK RELEASE TARGETS</text>
+<text x="337" y="334" font-size="15" class="label" text-anchor="start">10 ms paired wheel update + wall poll    ·    20 ms pose and steering, staggered</text>
+
+</svg>

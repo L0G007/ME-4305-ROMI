@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 510" role="img" aria-labelledby="title desc" width="1100" height="510">
+<title id="title">Course coordinates and intended route</title><desc id="desc">Measured map coordinates from GPS.py shown on a schematic track. CP0 to CP2 crosses lanes and follows tape. A wall switch detects garage contact before the cup move. CP4A to CP4D forms a clockwise lap; the planned return is CP5, CP6, CP7 and reverse into CP8. Dashed lines are schematic off-tape moves, not measured paths.</desc>
+<style>text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.label{fill:#18293a;font-weight:700}.sub{fill:#455665}.mono{font-family:ui-monospace,monospace}.pin{paint-order:stroke;stroke:#f8faf6;stroke-width:4px;stroke-linejoin:round}</style>
+<rect width="1100" height="510" fill="#f8faf6"/>
+ <defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#314b59"/></marker><marker id="orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#a75b22"/></marker></defs>
+<text x="56" y="33" font-size="14" class="label mono" text-anchor="start">FIRMWARE MAP  /  CHECKPOINT COORDINATES</text>
+<g transform="translate(55 430) scale(.41 -.41)">
+<rect x="0" y="0" width="2400" height="900" rx="20" fill="#f0f4ed" stroke="#d7e2d9" stroke-width="2"/>
+<path d="M200 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M400 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M600 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M800 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M1000 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M1200 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M1400 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M1600 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M1800 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M2000 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M2200 0V900" stroke="#dee7dd" stroke-width="2"/>
+<path d="M0 100H2400" stroke="#dee7dd" stroke-width="2"/>
+<path d="M0 200H2400" stroke="#dee7dd" stroke-width="2"/>
+<path d="M0 300H2400" stroke="#dee7dd" stroke-width="2"/>
+<path d="M0 400H2400" stroke="#dee7dd" stroke-width="2"/>
+<path d="M0 500H2400" stroke="#dee7dd" stroke-width="2"/>
+<path d="M0 600H2400" stroke="#dee7dd" stroke-width="2"/>
+<path d="M0 700H2400" stroke="#dee7dd" stroke-width="2"/>
+<path d="M0 800H2400" stroke="#dee7dd" stroke-width="2"/>
+<path d="M150 800H1200 M500 600H1400 C1600 600 1600 800 1800 800 H2075 Q2235 800 2275 600 M1300 100H1775 M1145 100H1000 C920 100 865 225 800 225 S650 100 600 100 S463 225 400 225 S268 100 200 100" stroke="#285a58" stroke-width="12" fill="none" stroke-linecap="round"/>
+<circle cx="1300" cy="300" r="200" stroke="#285a58" stroke-width="12" fill="none"/>
+<path d="M1300 100 A200 200 0 0 0 1100 300 M1300 500 A200 200 0 0 0 1500 300" fill="none" stroke="#314b59" stroke-width="10" marker-end="url(#arr)"/>
+<path d="M1650 350 V600 H2400 M1650 350H2400" stroke="#a0aca7" stroke-width="3" stroke-dasharray="12 11" fill="#dce5db" fill-opacity=".55"/>
+<path d="M1650 350V600" fill="none" stroke="#52625d" stroke-width="14" stroke-linecap="round"/>
+<path d="M400 800 C450 780 480 655 535 603 M2075 800L2000 475H1755 M1775 475V225H2075 M1775 225V100 M1300 100H1155 M200 100L400 500 L125 775" stroke="#a75b22" stroke-width="8" stroke-dasharray="20 13" fill="none" stroke-linecap="round"/>
+<path d="M2125 225H2220" stroke="#a75b22" stroke-width="7" marker-end="url(#orange)" fill="none"/><circle cx="2025" cy="225" r="29" fill="#f8faf6" stroke="#a75b22" stroke-width="6"/><circle cx="2275" cy="225" r="58" fill="none" stroke="#a75b22" stroke-width="4" stroke-dasharray="9 9"/>
+</g>
+<text x="55.0" y="451" font-size="12" class="sub mono" text-anchor="middle">0</text>
+<text x="301.0" y="451" font-size="12" class="sub mono" text-anchor="middle">600</text>
+<text x="547.0" y="451" font-size="12" class="sub mono" text-anchor="middle">1200</text>
+<text x="793.0" y="451" font-size="12" class="sub mono" text-anchor="middle">1800</text>
+<text x="1039.0" y="451" font-size="12" class="sub mono" text-anchor="middle">2400</text>
+<text x="47" y="434.0" font-size="12" class="sub mono" text-anchor="end">0</text>
+<text x="47" y="311.0" font-size="12" class="sub mono" text-anchor="end">300</text>
+<text x="47" y="188.00000000000003" font-size="12" class="sub mono" text-anchor="end">600</text>
+<text x="47" y="65.0" font-size="12" class="sub mono" text-anchor="end">900</text>
+<circle cx="96.0" cy="102.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="117.0" y="78.0" font-size="16" class="label pin" text-anchor="start">CP0 / CP8</text>
+<circle cx="588.0" cy="184.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="588.0" y="169.0" font-size="16" class="label pin" text-anchor="middle">CP1</text>
+<circle cx="905.75" cy="102.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="905.75" y="87.0" font-size="16" class="label pin" text-anchor="middle">CP2</text>
+<circle cx="782.75" cy="389.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="787.75" y="416.0" font-size="16" class="label pin" text-anchor="middle">CP3</text>
+<circle cx="588.0" cy="389.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="588.0" y="416.0" font-size="16" class="label pin" text-anchor="middle">CP4A</text>
+<circle cx="506.0" cy="307.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="493.0" y="293.0" font-size="16" class="label pin" text-anchor="end">CP4B</text>
+<circle cx="588.0" cy="225.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="588.0" y="210.0" font-size="16" class="label pin" text-anchor="middle">CP4C</text>
+<circle cx="670.0" cy="307.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="683.0" y="295.0" font-size="16" class="label pin" text-anchor="start">CP4D</text>
+<circle cx="506.0" cy="389.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="498.0" y="416.0" font-size="16" class="label pin" text-anchor="end">CP5</text>
+<circle cx="137.0" cy="389.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="137.0" y="416.0" font-size="16" class="label pin" text-anchor="middle">CP6</text>
+<circle cx="219.0" cy="225.0" r="5.5" fill="#142b35" stroke="#f8faf6" stroke-width="2"/><text x="231.0" y="215.0" font-size="16" class="label pin" text-anchor="start">CP7</text>
+<text x="820" y="222" font-size="13" class="label mono" text-anchor="start">BUMPER WALL</text>
+<text x="895" y="371" font-size="13" class="label pin" text-anchor="start">Cup target</text>
+<text x="588" y="313" font-size="12" class="label mono" text-anchor="middle">ONE LOOP</text>
+<path d="M56 478h32" stroke="#285a58" stroke-width="4"/><path d="M194 478h32" stroke="#a75b22" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="99" y="483" font-size="14" class="sub" text-anchor="start">Tape guide</text>
+<text x="237" y="483" font-size="14" class="sub" text-anchor="start">Off-tape route (schematic)</text>
+<text x="1040" y="483" font-size="13" class="sub mono" text-anchor="end">Axes in mm</text>
+
+</svg>
