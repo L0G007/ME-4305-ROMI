@@ -1,4 +1,6 @@
 # WHEELSON | ME 4305 Romi Course Robot
+<img width="2350" height="2331" alt="IMG_6584" src="https://github.com/user-attachments/assets/c528bf42-d7aa-4f2a-8d8a-4a92df07b7ed" />
+
 
 **Team:** Logan Ribarich and Arina Vetrova  
 **Start Here:** [ME 4305 Project Page](https://l0g007.github.io/me4305-romi/) · [Diagrams and Evidence](https://l0g007.github.io/me4305-romi/evidence/index.html) · [Demonstration Videos](https://l0g007.github.io/me4305-romi/evidence/index.html#demonstration-videos)
