@@ -1,0 +1,918 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="task-diagram" name="Final Runtime Task Diagram">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1525" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="Final Runtime Task Diagram" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1443" height="33" />
+        </mxCell>
+        <mxCell id="irq" vertex="1" parent="1" value="SwitchDriver._callback()" style="swimlane;html=1;startSize=38;horizontal=1;rounded=0;fontStyle=1;fontSize=17;fillColor=#ffffff;strokeColor=#181818;">
+          <mxGeometry as="geometry" x="58" y="84" width="290" height="132" />
+        </mxCell>
+        <mxCell id="irq_body" vertex="1" parent="irq" value="PER: N/A (enabled edge)&lt;br&gt;PRI: hardware interrupt&lt;br&gt;Bumper Input (PC12)" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;">
+          <mxGeometry as="geometry" x="7" y="42" width="276" height="85" />
+        </mxCell>
+        <mxCell id="poll" vertex="1" parent="1" value="poll_wall()" style="swimlane;html=1;startSize=38;horizontal=1;rounded=0;fontStyle=1;fontSize=17;fillColor=#ffffff;strokeColor=#181818;">
+          <mxGeometry as="geometry" x="509" y="84" width="360" height="132" />
+        </mxCell>
+        <mxCell id="poll_body" vertex="1" parent="poll" value="PER: 10 ms&lt;br&gt;PRI: normal scan 1&lt;br&gt;TaskWall.update() + User Button" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;">
+          <mxGeometry as="geometry" x="7" y="42" width="346" height="85" />
+        </mxCell>
+        <mxCell id="pose" vertex="1" parent="1" value="update_pose()" style="swimlane;html=1;startSize=38;horizontal=1;rounded=0;fontStyle=1;fontSize=17;fillColor=#ffffff;strokeColor=#181818;">
+          <mxGeometry as="geometry" x="58" y="397" width="290" height="133" />
+        </mxCell>
+        <mxCell id="pose_body" vertex="1" parent="pose" value="PER: 20 ms&lt;br&gt;PRI: normal scan 2&lt;br&gt;GPS.update()" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;">
+          <mxGeometry as="geometry" x="7" y="42" width="276" height="86" />
+        </mxCell>
+        <mxCell id="steer" vertex="1" parent="1" value="steer()" style="swimlane;html=1;startSize=38;horizontal=1;rounded=0;fontStyle=1;fontSize=17;fillColor=#ffffff;strokeColor=#181818;">
+          <mxGeometry as="geometry" x="509" y="397" width="360" height="133" />
+        </mxCell>
+        <mxCell id="steer_body" vertex="1" parent="steer" value="PER: 20 ms&lt;br&gt;PRI: normal scan 3&lt;br&gt;next(steering_steps[name])" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;">
+          <mxGeometry as="geometry" x="7" y="42" width="346" height="86" />
+        </mxCell>
+        <mxCell id="wheel" vertex="1" parent="1" value="TaskMotor.velocity_control()" style="swimlane;html=1;startSize=38;horizontal=1;rounded=0;fontStyle=1;fontSize=17;fillColor=#ffffff;strokeColor=#181818;">
+          <mxGeometry as="geometry" x="1041" y="397" width="374" height="133" />
+        </mxCell>
+        <mxCell id="wheel_body" vertex="1" parent="wheel" value="PER: 10 ms&lt;br&gt;PRI: first when due; L then R&lt;br&gt;drive_left() + right_task.velocity_control()" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;">
+          <mxGeometry as="geometry" x="7" y="42" width="360" height="86" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="irq" target="poll" value="WallEventQueue&lt;br&gt;FIFO&amp;lt;uint16&amp;gt;[16]" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.5455;exitPerimeter=0;entryX=0.0000;entryY=0.5455;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="poll" target="pose" value="SharedData.wall, wall_pressed&lt;br&gt;bool, bool" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.3694;exitY=1.0000;exitPerimeter=0;entryX=0.5828;entryY=0.0000;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="642" y="291" />
+              <mxPoint x="227" y="291" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="pose" target="steer" value="requested_task&lt;br&gt;str | None&lt;br&gt;requested_args&lt;br&gt;dict | None&lt;br&gt;pose / yaw (float)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.4662;exitPerimeter=0;entryX=0.0000;entryY=0.4662;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="steer" target="pose" value="last_started_task&lt;br&gt;str | None&lt;br&gt;running / completed&lt;br&gt;bool" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0000;exitY=0.8647;exitPerimeter=0;entryX=1.0000;entryY=0.8647;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="steer" target="wheel" value="MotorData per wheel&lt;br&gt;velocity_setpoint&lt;br&gt;float (rad/s)&lt;br&gt;brake_at_zero: bool" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.4662;exitPerimeter=0;entryX=0.0000;entryY=0.4662;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="wheel" target="steer" value="measured_speed_rad_s&lt;br&gt;estimated_speed_rad_s&lt;br&gt;limited_voltage_V&lt;br&gt;float fields" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0000;exitY=0.8647;exitPerimeter=0;entryX=1.0000;entryY=0.8647;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="wheel" target="pose" value="Observer.get_displacement_rad(): float&lt;br&gt;Observer.position_rad: float; measured_speed_rad_s: float" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.4893;exitY=1.0000;exitPerimeter=0;entryX=0.4207;entryY=1.0000;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1224" y="627" />
+              <mxPoint x="180" y="627" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="main.py: poll_wall(), update_pose(), steer(), drive_left(); cotask.py; SwitchDriver.py; taskwall.py&lt;br&gt;PER gives a release target. PRI gives the real dispatch policy: the wheel pair runs first when due; the other jobs are checked in the listed scan order if due and there is slack. An overdue job may run after the wheel pair; urgent GC can defer the scan. PC12 is GPIO Port C, pin 12, the bumper input. B1 is the blue Nucleo user button. The hardware interrupt dispatches SwitchDriver._callback(); poll_wall() also reads B1. The matching state diagrams appear in the evidence section." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="690" width="1480" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="wall-isr-std" name="SwitchDriver._callback(): Bumper Interrupt and Debounce">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageWidth="1437" pageHeight="857" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="SwitchDriver._callback(): Bumper Interrupt and Debounce" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1355.5" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="520.3515" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: ARMED&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;ExtInt enabled&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="447.55899999999997" y="183.39335000000008" width="257.11400000000003" height="84.2633" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: _callback(ISR_src)&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_db_mask[0] |= 1 &amp;lt;&amp;lt; ISR_src&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_callbacks[ISR_src].disable()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;value = ISR_src | (pin.value() &amp;lt;&amp;lt; 4)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_event_queue.put(value, in_ISR=True)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="286.59599999999995" y="344.05000000000007" width="579.0400000000001" height="155.56199999999998" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: MASKED&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;return from _callback()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;PC12 level remains readable&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="352.4915" y="575.9965500000001" width="447.249" height="108.0299" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="ExtInt(...) configured" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s1" value="enabled rising or falling edge" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s1" target="s2" value="always" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s2" target="s0" value="run(): reenable_mask &amp;amp; (1 &amp;lt;&amp;lt; ISR_src)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s2" target="s2" value="line still masked" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-69" y="0" />
+            <Array as="points">
+              <mxPoint x="335.4915" y="603.0040250000001" />
+              <mxPoint x="335.4915" y="657.0189750000001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="SwitchDriver.py: _callback(), run(); taskwall.py: WallEventQueue.put()&lt;br&gt;Diagram states describe an ISR invocation and the time between calls. PC12 is configured for rising and falling edges. Bit 4 is 1 for release and 0 for press. The queue is preallocated; put() returns False if full, and the ISR does not retry. Two debounce passes, advanced by TaskWall.update(), reenable the interrupt. A return arrow with both ends on one oval retains that state until the next invocation; entry initialization does not repeat." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="697.027" width="1392.5" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="wall-poll-std" name="poll_wall(): Bumper Poll and User Button Stop">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageWidth="1316" pageHeight="904" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="poll_wall(): Bumper Poll and User Button Stop" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1234.5" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="333.7035" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: SAMPLE + LATCH&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;pressed = pin.value() == 0&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;event = event_queue.get_nowait()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;shared.wall_pressed = pressed&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if contact and armed: latch wall; armed = False&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;on contact: released_since_ms = None&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="20.005499999999984" y="183.38950000000006" width="738.9250000000001" height="179.333" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: SERVICE CONTACT + B1&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;gps.service_contact()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if not button.value(): stop_pressed_ms = None&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;elif stop_pressed_ms is None: save now&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="35.13050000000004" y="439.10099999999994" width="708.675" height="131.802" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: YIELD&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;return to cotask&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="67.03599999999997" y="647.29415" width="287.36400000000003" height="84.2633" />
+        </mxCell>
+        <mxCell id="s3" vertex="1" parent="1" value="&lt;b&gt;S3: STOP&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;raise KeyboardInterrupt&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="389.0335" y="647.29415" width="388.905" height="84.2633" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="poll_wall()" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s1" value="always" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s1" target="s3" value="button.value() and prior hold ≥ 30 ms" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s1" target="s2" value="B1 released or pressed &amp;lt; 30 ms" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s2" target="s0" value="next 10 ms release dispatched" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="main.py: poll_wall(); taskwall.py: TaskWall.update(); GPS.py: service_contact()&lt;br&gt;States describe one scheduled invocation. When pressed is true, contact may be detected from the physical level even while the ISR is masked. get_nowait() protects its pop by masking IRQs. Debounce service advances only after ticks_diff(now, last_debounce_ms) &amp;gt;= 30. GPS.service_contact() runs in this callback, so contact handling does not wait for the next pose tick. contact = pressed or (event is not None and (event &amp;amp; 0x10) == 0). A clear interval of at least 30 ms rearms the latch." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="744.558" width="1271.5" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="gps-route-std" name="GPS.update(): Pose and Route Dispatch">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2035" pageHeight="858" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="GPS.update(): Pose and Route Dispatch" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1953.35" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="870.7015000000001" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: UPDATE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if not running: return&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_update_position()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;now = ticks_ms()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="739.5760000000001" y="183.39499999999987" width="373.78000000000003" height="131.802" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: RECOVER&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_service_wall(now)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;or _begin_wall_recovery(now)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="20.0" y="409.9130499999999" width="462.374" height="108.0299" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: ACTIVE ACTION&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if _motion_done(now): _advance()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_advance(): index += 1; action = None&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="630.4615000000001" y="409.9130499999999" width="592.009" height="108.0299" />
+        </mxCell>
+        <mxCell id="s3" vertex="1" parent="1" value="&lt;b&gt;S3: DISPATCH ROW&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_begin_waypoint(now)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;shared.request_task(name, args)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="1257.269" y="409.9130499999999" width="505.58199999999994" height="108.0299" />
+        </mxCell>
+        <mxCell id="s4" vertex="1" parent="1" value="&lt;b&gt;S4: SEGMENT DONE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;completed = True&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;running = False&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="463.11850000000004" y="577.52555" width="388.905" height="108.0299" />
+        </mxCell>
+        <mxCell id="s5" vertex="1" parent="1" value="&lt;b&gt;S5: ERROR&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;error = exc&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;stop(&amp;#x27;gps_error&amp;#x27;)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="1590.569" y="577.52555" width="300.322" height="108.0299" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="update_pose() → GPS.update()" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s1" value="recovery is not None&lt;br&gt;or contact latched / held" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s0" target="s2" value="elif action is not None" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s0" target="s3" value="elif index &amp;lt; len(waypoints)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s0" target="s4" value="else" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="s0" target="s5" value="except Exception" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="s0" target="s0" value="running: next pose release" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-96" y="0" />
+            <Array as="points">
+              <mxPoint x="722.5760000000001" y="216.34549999999987" />
+              <mxPoint x="722.5760000000001" y="282.24649999999986" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="GPS.py: update(), _motion_done(), _request_claimed(), _advance(), _begin_waypoint()&lt;br&gt;For the running state, read the outgoing guards in firmware if/elif order: recovery, contact, active action, available row, otherwise segment done. _motion_done() waits for the correct task to claim its request, then checks completion or tape/settle guards. A request unclaimed after 1000 ms is an error. Completed stops the loaded segment only; main() handles phase loading separately. S1–S3 each return after one call; the self-loop is the next scheduled invocation while running. Any exception from S0–S3 takes S5. A return arrow with both ends on one oval retains that state until the next invocation; entry initialization does not repeat." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="698.5559999999999" width="1990.35" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="steering-dispatch-std" name="steer(): Behavior Generator Dispatch">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageWidth="1053" pageHeight="833" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="steer(): Behavior Generator Dispatch" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="971.7320000000001" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="365.7465" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: SAMPLE + SELECT&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if either velocity_setpoint != 0:&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;    copy last_wheels[0:7] fields&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;name = shared.active_task or shared.requested_task&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="30.43900000000002" y="183.38400000000007" width="782.144" height="131.802" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: RUN ONE GENERATOR&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;next(steering_steps[name])&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="19.994500000000016" y="391.56835000000007" width="488.301" height="84.2633" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: TIMESTAMP + YIELD&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;last_steer_ms = ticks_ms()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;return to scheduler&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="191.40750000000003" y="552.2255500000001" width="460.207" height="108.0299" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="steer()" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s1" value="name is not None" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s0" target="s2" value="name is None" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s1" target="s2" value="generator yields" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s2" target="s0" value="next 20 ms release dispatched" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="main.py: steer(); share.py: SharedData; tasktape.py, taskstraight.py, taskturn.py&lt;br&gt;One generator per service call. The owner takes precedence over a pending request. last_wheels is the diagnostic snapshot read before calling the generator; it is not a sampled time series. See TaskIMU, TaskTape, TaskTurn and straight_motion for the behavior-specific states." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="673.2560000000001" width="1008.7320000000001" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="motor-std" name="TaskMotor.velocity_control(): Wheel Service">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageWidth="1988" pageHeight="928" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="TaskMotor.velocity_control(): Wheel Service" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1906.3799999999999" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="677.0905" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: SAMPLE + SELECT FEEDBACK&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;encoder.update()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;measured = encoder.get_velocity() * RAD_PER_TICK&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;update filtered_speed_rad_s&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if dt_us &amp;gt;= 2 * MOTOR_PERIOD_US: observer.reset()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;requested = data.velocity_setpoint&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="349.3455" y="183.3895000000001" width="767.019" height="179.333" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: ZERO REQUEST&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if enabled: motor.set_effort(0)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if not brake_at_zero: disable if enabled&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;controller.reset(); voltage = 0.0&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="20.00550000000004" y="439.1120000000001" width="637.3729999999999" height="131.802" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: VELOCITY CONTROL&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;apply slew; select estimate; set PI limits&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if not enabled: motor.enable()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;voltage = motor.set_voltage(controller.update(estimate))&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="693.2165" y="439.1120000000001" width="870.727" height="131.802" />
+        </mxCell>
+        <mxCell id="s3" vertex="1" parent="1" value="&lt;b&gt;S3: OBSERVER + YIELD&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;data.limited_voltage_V = voltage&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;observer.update(voltage, position)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="458.46000000000004" y="647.2985500000001" width="548.79" height="108.0299" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="velocity_control()" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s1" value="requested == 0.0" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s0" target="s2" value="requested != 0.0" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s1" target="s3" value="always" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s2" target="s3" value="always" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="s3" target="s0" value="next 10 ms wheel-pair release" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="taskmotor.py: velocity_control(), stop(); ClosedLoop.py: update(); observer.py&lt;br&gt;States are code blocks in one motor callback, not a state attribute. The scheduler invokes left then right. The left wrapper rejects driving if pose or steering updates are stale for more than 150 ms. In S1 a zero effort holds an already enabled driver only when brake_at_zero is set. The observer is updated after either voltage path; an external stop() disables the driver and resets PI." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="768.3290000000001" width="1943.3799999999999" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="start-stop-std" name="main(): Startup, Phase Loading, and Shutdown">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1163" pageHeight="1256" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="main(): Startup, Phase Loading, and Shutdown" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1081.633" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="509.25249999999994" y="51.999999999999886" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: INIT&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;instantiate drivers, observers and jobs&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;attach launch controller; prepare log&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="253.88749999999993" y="166.58204999999998" width="622.259" height="108.0299" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: WAIT FOR B1&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;wait_for_b1(button)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;stable False → True → False&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="341.3924999999999" y="351.0080499999999" width="447.249" height="108.0299" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: RUN LOADED SEGMENT&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;gps.start(behaviors) on first run&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;scheduler.run(gps)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="298.18449999999996" y="535.4230499999999" width="533.665" height="108.0299" />
+        </mxCell>
+        <mxCell id="s3" vertex="1" parent="1" value="&lt;b&gt;S3: ATTACH NEXT PHASE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;left_task.stop(); right_task.stop()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;drop prior controllers; gc.collect()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;runmark.checkpoint(..., gps.index + 1, ...)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_attach_line(...) or _attach_motion(...)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="20.0" y="719.843" width="680.592" height="155.56199999999998" />
+        </mxCell>
+        <mxCell id="s4" vertex="1" parent="1" value="&lt;b&gt;S4: SHUTDOWN / REPORT&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;left_task.stop(); right_task.stop()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;runmark.short_result(...); gps.stop(); wall.stop()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;runresult.save(...) if started&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="175.47400000000005" y="951.7912" width="782.144" height="131.802" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s1" value="init succeeds" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s1" target="s2" value="wait_for_b1() returns" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s2" target="s3" value="gps.completed and next phase required" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s3" target="s2" value="gps.continue_route(...) succeeds" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="s2" target="s4" value="route finished or exception" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="s3" target="s4" value="attachment raises an exception" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="main.py: wait_for_b1(), scheduler.run(), _phase_end(), _attach_motion(); runmark.py; runresult.py&lt;br&gt;This is the main program supervisor, outside the periodic task list. wait_for_b1() requires stable False, True, then False, 30 ms for each. When a segment finishes, the chassis is stopped before the next attachment. The practice report records a MemoryError importing TaskTurn at the row 16 handoff; no request for that pivot was issued. Continue uses gps.continue_route(...) and preserves pose; it does not call gps.start() again." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="1096.591" width="1118.633" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="lane-std" name="TaskIMU.update(): Mapped Lane Change">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageWidth="1600" pageHeight="1453" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="TaskIMU.update(): Mapped Lane Change" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1518.951" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="911.4475" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: IDLE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;wait in taskimu_gen_fcn()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;start(**requested_args) on ownership&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="677.692" y="166.59304999999995" width="579.0400000000001" height="108.0299" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: FOLLOW_START&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;centroid = sensor.update()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if not ready: _launch_straight()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="706.8585" y="369.34505" width="520.707" height="108.0299" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: DEPART&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_lane_step(now, centroid)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;update lateral_travel and white_count&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_steer_forward(departure correction)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="273.9865" y="553.7650000000001" width="592.009" height="131.802" />
+        </mxCell>
+        <mxCell id="s3" vertex="1" parent="1" value="&lt;b&gt;S3: TURN_BACK&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;update target_count in capture band&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;scan toward/through target band&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_steer_forward(heading/yaw correction)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="216.0" y="761.9510000000001" width="607.134" height="131.802" />
+        </mxCell>
+        <mxCell id="s4" vertex="1" parent="1" value="&lt;b&gt;S4: FOLLOW_TARGET&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_use_tape_tracking_feedback() at capture&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_follow_sample(centroid, now)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="193.24650000000003" y="970.1320500000002" width="637.3729999999999" height="108.0299" />
+        </mxCell>
+        <mxCell id="s5" vertex="1" parent="1" value="&lt;b&gt;S5: DONE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;stop(reason, brake=...)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;zero wheel requests; release &amp;#x27;imu&amp;#x27;&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="613.3639999999999" y="1172.88955" width="548.79" height="108.0299" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s1" value="shared.is_task_requested(&amp;quot;imu&amp;quot;)&lt;br&gt;and lane_change and claim succeeds" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s1" target="s2" value="_ready_to_depart(now) and centroid is not None" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s1" target="s5" value="ready and centroid is None" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s1" target="s1" value="not ready" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-45" y="0" />
+            <Array as="points">
+              <mxPoint x="689.8585" y="396.352525" />
+              <mxPoint x="689.8585" y="450.367475" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="s2" target="s3" value="lateral_travel &amp;gt;= turn_back_at_m" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="s2" target="s2" value="lateral_travel &amp;lt;&lt;br&gt;turn_back_at_m" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-66" y="0" />
+            <Array as="points">
+              <mxPoint x="256.9865" y="586.7155" />
+              <mxPoint x="256.9865" y="652.6165000000001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="s3" target="s4" value="target_count &amp;gt;= TARGET_CONFIRM_SAMPLES (= 3)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" parent="1" edge="1" source="s3" target="s3" value="target_count &amp;lt; 3 and no&lt;br&gt;error" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-87" y="0" />
+            <Array as="points">
+              <mxPoint x="199.0" y="794.9015" />
+              <mxPoint x="199.0" y="860.8025000000001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" parent="1" edge="1" source="s4" target="s5" value="GPS calls stop(&amp;#x27;gps_handoff&amp;#x27;, brake=True)&lt;br&gt;or line tracking stops" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" parent="1" edge="1" source="s4" target="s4" value="running and no stop" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-75" y="0" />
+            <Array as="points">
+              <mxPoint x="176.24650000000003" y="997.1395250000002" />
+              <mxPoint x="176.24650000000003" y="1051.1544750000003" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="taskIMU.py: start(), _ready_to_depart(), update(), _lane_step(); GPS.py: _line_done()&lt;br&gt;S0 and S5 are inherited TaskTape states. The plotted full-mode request uses lane_change=True, departure waypoint (400, 800) mm and reacquire Y=600 mm. The code&amp;#x27;s projected map gate, not its 800 ms fallback, activates DEPART. The capture counter requires in_capture_zone, separated, |relative_heading| &amp;lt;= 0.42 rad, and valid centroid. Exceptions from any running state go to DONE via stop(&amp;#x27;error&amp;#x27;). A return arrow with both ends on one oval retains that state until the next invocation; entry initialization does not repeat." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="1293.92" width="1555.951" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="slalom-gap-std" name="TaskTape.update(): Tape Following and Gap Capture">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageWidth="1812" pageHeight="1042" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="TaskTape.update(): Tape Following and Gap Capture" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1730.9555" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="926.332" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: IDLE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;start(**requested_args) after claim&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;state = CROSS_GAP if gap_from_cp4 else FOLLOW_TARGET&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="575.905" y="166.58204999999998" width="812.383" height="108.0299" />
+        </mxCell>
+        <mxCell id="s6" vertex="1" parent="1" value="&lt;b&gt;S6: CROSS_GAP&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;centroid = sensor.update()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;return_course.poll_gap(self, centroid, now)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;hold westbound bearing; count white and tape hits&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="209.0" y="351.00199999999995" width="767.019" height="131.802" />
+        </mxCell>
+        <mxCell id="s4" vertex="1" parent="1" value="&lt;b&gt;S4: FOLLOW_TARGET&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_follow_sample(centroid, now)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_smooth_requests(centroid) on valid tape&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="1051.4789999999998" y="577.52005" width="637.3729999999999" height="108.0299" />
+        </mxCell>
+        <mxCell id="s5" vertex="1" parent="1" value="&lt;b&gt;S5: DONE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;stop(reason, brake=...)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;shared.complete_task(&amp;#x27;imu&amp;#x27;)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="278.751" y="761.94055" width="447.249" height="108.0299" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s6" value="request claimed and gap_from_cp4" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s0" target="s4" value="request claimed and not gap_from_cp4" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s6" target="s4" value="gap_saw_white and x &amp;lt;= 1.200&lt;br&gt;and gap_hits &amp;gt;= 3" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s6" target="s5" value="gap guard raises" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="s6" target="s6" value="within limits; not yet&lt;br&gt;confirmed" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-84" y="0" />
+            <Array as="points">
+              <mxPoint x="192.0" y="383.9525" />
+              <mxPoint x="192.0" y="449.85349999999994" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="s4" target="s5" value="GPS handoff, fault, or loss timeout" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="s4" target="s4" value="running and no stop" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-75" y="0" />
+            <Array as="points">
+              <mxPoint x="1034.4789999999998" y="604.527525" />
+              <mxPoint x="1034.4789999999998" y="658.542475" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="tasktape.py: start(), update(), _follow_sample(), stop(); course_return.py: poll_gap()&lt;br&gt;FOLLOW_TARGET is also used for the CP4 lap. For the planned gap, use course_return&amp;#x27;s heading/corridor guards and require gap_saw_white before counting hits at x &amp;lt;= GAP_TAPE_START_WINDOW_M (1.200 m). In S4, loss recovery is an inner code branch (120 ms centered, 420 ms at edge); it is not another TaskTape.state. The archived run did not execute the CP5 gap. A return arrow with both ends on one oval retains that state until the next invocation; entry initialization does not repeat." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="882.971" width="1767.9555" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="circle-std" name="course_return.poll_lap(): Circle Gates and Braking">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageWidth="1197" pageHeight="1583" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="course_return.poll_lap(): Circle Gates and Braking" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1115.5900000000001" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="616.6015" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: INIT LAP&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;begin_lap(gps, now)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;lap_gate_count = 0; save lap_start_wheel_m&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="339.6325" y="183.3350499999999" width="665.467" height="108.0299" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: EXPECT B&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;poll_lap(...): if B gate valid&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;lap_gate_count += 1&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="427.13749999999993" y="367.80504999999994" width="490.45700000000005" height="108.0299" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: EXPECT C&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;poll_lap(...): if C gate valid&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;lap_gate_count += 1&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="427.13749999999993" y="552.2200499999999" width="490.45700000000005" height="108.0299" />
+        </mxCell>
+        <mxCell id="s3" vertex="1" parent="1" value="&lt;b&gt;S3: EXPECT D&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;poll_lap(...): if D gate valid&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;lap_gate_count += 1&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="427.13749999999993" y="736.64605" width="490.45700000000005" height="108.0299" />
+        </mxCell>
+        <mxCell id="s4" vertex="1" parent="1" value="&lt;b&gt;S4: RETURN TO A&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if progress &amp;gt;= LAP_EXIT_MIN_M and _near(CP4A, 110):&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;task.limit_line_speed(2.0)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="273.737" y="921.06105" width="797.2579999999999" height="108.0299" />
+        </mxCell>
+        <mxCell id="s5" vertex="1" parent="1" value="&lt;b&gt;S5: BRAKE / SETTLE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;task.stop(&amp;#x27;gps_handoff&amp;#x27;, brake=True)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;line_brake_ms = now; _line_done() waits&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="361.2365" y="1123.81305" width="622.259" height="108.0299" />
+        </mxCell>
+        <mxCell id="s6" vertex="1" parent="1" value="&lt;b&gt;S6: HANDOFF&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;lap_done = True; _advance()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="448.7415" y="1326.5661499999999" width="447.249" height="84.2633" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="near(CP4A, 85) and west error &amp;lt;= 32°" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s1" value="always" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s1" target="s2" value="lap_gate_count == 1" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s2" target="s3" value="lap_gate_count == 2" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s3" target="s4" value="lap_gate_count == 3" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="s1" target="s1" value="B not yet valid" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-63" y="0" />
+            <Array as="points">
+              <mxPoint x="410.13749999999993" y="394.81252499999994" />
+              <mxPoint x="410.13749999999993" y="448.82747499999994" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="s2" target="s2" value="C not yet valid" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-63" y="0" />
+            <Array as="points">
+              <mxPoint x="410.13749999999993" y="579.2275249999999" />
+              <mxPoint x="410.13749999999993" y="633.2424749999999" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="s3" target="s3" value="D not yet valid" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-63" y="0" />
+            <Array as="points">
+              <mxPoint x="410.13749999999993" y="763.653525" />
+              <mxPoint x="410.13749999999993" y="817.668475" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" parent="1" edge="1" source="s4" target="s5" value="progress &amp;gt;= 1.08 m and _near(CP4A, 70)&lt;br&gt;and west heading error &amp;lt;= 18°" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" parent="1" edge="1" source="s5" target="s6" value="_wheels_settled() and no drift for &amp;gt;= 100 ms&lt;br&gt;and _near(CP4A, line_radius_mm)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" parent="1" edge="1" source="s5" target="s5" value="not yet settled; before&lt;br&gt;timeout" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-87" y="0" />
+            <Array as="points">
+              <mxPoint x="344.2365" y="1150.820525" />
+              <mxPoint x="344.2365" y="1204.8354749999999" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="course_return.py: begin_lap(), poll_lap(); GPS.py: _line_done()&lt;br&gt;Each gate increment requires task.state == FOLLOW_TARGET, task.on_line, radius &amp;lt;= 85 mm and |wrapped heading error| &amp;lt;= 50°. Gate references are north (B), east (C), south (D). These are control phases indexed by lap_gate_count, not separate TaskTape constants. Aborts include distance &amp;gt;= 1.48 m, lack of progress, tape loss, timeouts, and failed final position check. A return arrow with both ends on one oval retains that state until the next invocation; entry initialization does not repeat." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="1423.83" width="1152.5900000000001" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="garage-wall-std" name="GPS._service_wall(): Garage Wall Recovery">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageWidth="1315" pageHeight="1233" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="GPS._service_wall(): Garage Wall Recovery" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1233.29" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="725.0725" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: WALL APPROACH&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_request(&amp;#x27;straight&amp;#x27;, request, now)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;recovery = None&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="506.442" y="183.3900500000002" width="548.79" height="108.0299" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: recovery == &amp;#x27;brake&amp;#x27;&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;tasks[action].stop(&amp;#x27;wall_contact&amp;#x27;)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;brake_at_zero = True; shared.wall = False&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;action = None; phase_ms = now&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="455.666" y="386.13600000000014" width="650.342" height="131.802" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: recovery == &amp;#x27;backup&amp;#x27;&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_request(&amp;#x27;straight&amp;#x27;, distance_mm=50,&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;    backwards=True, allowable_error_mm=5)¹&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="448.1035" y="612.6540500000001" width="665.467" height="108.0299" />
+        </mxCell>
+        <mxCell id="s3" vertex="1" parent="1" value="&lt;b&gt;S3: recovery == &amp;#x27;turn&amp;#x27;&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_request(&amp;#x27;turn&amp;#x27;, desired_angle_deg=90)¹&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="469.7075" y="815.4093500000001" width="622.259" height="84.2633" />
+        </mxCell>
+        <mxCell id="s4" vertex="1" parent="1" value="&lt;b&gt;S4: ADVANCE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;recovery = None; _advance()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="557.2125" y="976.0621500000001" width="447.249" height="84.2633" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="waypoints[index][0] == &amp;quot;wall&amp;quot;" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s0" value="not shared.wall and not&lt;br&gt;wall_pressed" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-87" y="0" />
+            <Array as="points">
+              <mxPoint x="489.442" y="210.3975250000002" />
+              <mxPoint x="489.442" y="264.4124750000002" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s0" target="s1" value="(shared.wall or shared.wall_pressed)&lt;br&gt;and expected_wall" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s1" target="s2" value="elapsed &amp;gt;= WALL_STOP_MS (120)&lt;br&gt;and _wheels_settled()" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s1" target="s1" value="waiting for settle; no fault" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-102" y="0" />
+            <Array as="points">
+              <mxPoint x="438.666" y="419.08650000000017" />
+              <mxPoint x="438.666" y="484.9875000000001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="s2" target="s3" value="_motion_done(now) and not shared.wall_pressed&lt;br&gt;and _near(exit_mm, VIA_RADIUS_MM)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="s2" target="s2" value="not _motion_done(now)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-81" y="0" />
+            <Array as="points">
+              <mxPoint x="431.1035" y="639.6615250000001" />
+              <mxPoint x="431.1035" y="693.6764750000001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="s3" target="s4" value="_motion_done(now) and not shared.wall_pressed" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" parent="1" edge="1" source="s3" target="s3" value="not _motion_done(now)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-81" y="0" />
+            <Array as="points">
+              <mxPoint x="452.7075" y="836.4751750000001" />
+              <mxPoint x="452.7075" y="878.6068250000002" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="GPS.py: service_contact(), _begin_wall_recovery(), _service_wall()&lt;br&gt;The block is driven by GPS.recovery. The approach straight request has until_wall=True, a 400 mm distance bound, and 2.0 rad/s cap. Unexpected or repeated contact faults the full-run logic. A held bumper at motion completion, a bad backup endpoint, and a settle timeout also fault. The firmware calls GPS._service_wall() on this route; do not substitute the alternative helper. ¹ Options are shown inline for space; _request() actually receives an argument dict and now. A return arrow with both ends on one oval retains that state until the next invocation; entry initialization does not repeat." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="1073.326" width="1270.29" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="pivot-std" name="TaskTurn.update(): Relative Heading Control">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageWidth="1920" pageHeight="858" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="TaskTurn.update(): Relative Heading Control" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1838.62" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="586.0435" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: S_WAIT&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if shared.is_task_requested(&amp;#x27;turn&amp;#x27;):&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;    start(**args)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="352.28799999999995" y="166.59304999999995" width="579.0400000000001" height="108.0299" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: S_TURN&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;turn_progress_rad += _wrap_pi(heading - prev_heading)&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;heading_error = desired_angle_rad - turn_progress_rad&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_trim_command(...) / brake / _write_turn_command(...)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="999.1540000000002" y="351.00199999999995" width="825.352" height="131.802" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: S_COMPLETE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_complete(): completed = True&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_release()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="935.7940000000001" y="577.52555" width="475.332" height="108.0299" />
+        </mxCell>
+        <mxCell id="s3" vertex="1" parent="1" value="&lt;b&gt;S3: S_STOP&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;stop(reason); _release()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="1446.6449999999998" y="589.4088499999999" width="404.03000000000003" height="84.2633" />
+        </mxCell>
+        <mxCell id="s4" vertex="1" parent="1" value="&lt;b&gt;S4: S_ERROR&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_fail(exc); _release()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="471.726" y="589.4088499999999" width="373.78000000000003" height="84.2633" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s0" value="no pending turn" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-63" y="0" />
+            <Array as="points">
+              <mxPoint x="335.28799999999995" y="193.60052499999995" />
+              <mxPoint x="335.28799999999995" y="247.61547499999995" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s0" target="s1" value="valid args and shared.begin_task(&amp;#x27;turn&amp;#x27;)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s1" target="s2" value="settle_ok and ticks_diff(now,&lt;br&gt;settle_started_ms) &amp;gt;= 180" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s1" target="s1" value="running and settle window&lt;br&gt;not met" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-93" y="0" />
+            <Array as="points">
+              <mxPoint x="982.1540000000002" y="383.9525" />
+              <mxPoint x="982.1540000000002" y="449.85349999999994" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="s1" target="s3" value="stop(reason) called" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="s1" target="s4" value="except Exception as exc" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="s0" target="s4" value="start(**args) raises" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="taskturn.py: taskturn_gen_fcn(), start(), update(), _complete(), _fail()&lt;br&gt;S0–S4 match TaskTurn.state constants. The trim/brake logic runs inside S1. prev_heading denotes heading_previous_rad. settle_ok means in_tolerance, abs(yaw_rate) &amp;lt;= 2°/s, and wheel_speed &amp;lt;= 0.45 rad/s. If any test fails the timer is reset. Another claimed request can start a new turn after release. A return arrow with both ends on one oval retains that state until the next invocation; entry initialization does not repeat." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="698.5559999999999" width="1875.62" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="straight-std" name="TaskStraight.update(): Straight Drive and Endpoint Verification">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageWidth="2383" pageHeight="1061" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="TaskStraight.update(): Straight Drive and Endpoint Verification" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="2301.33" height="33" />
+        </mxCell>
+        <mxCell id="start" vertex="1" parent="1" value="&lt;b&gt;START&lt;/b&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="1645.9655" y="52.0" width="111.529" height="55.0" />
+        </mxCell>
+        <mxCell id="s0" vertex="1" parent="1" value="&lt;b&gt;S0: S_WAIT&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;if shared.is_task_requested(&amp;#x27;straight&amp;#x27;):&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;    start(**args)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="1383.0435" y="166.58204999999998" width="637.3729999999999" height="108.0299" />
+        </mxCell>
+        <mxCell id="s1" vertex="1" parent="1" value="&lt;b&gt;S1: S_DRIVE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;dx, dy = _gps_delta_m()&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;compute remaining_m, cross_track_m, in_radius&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_drive_control(remaining_m, cross_track_m) if driving&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="1289.054" y="351.002" width="825.352" height="131.802" />
+        </mxCell>
+        <mxCell id="s2" vertex="1" parent="1" value="&lt;b&gt;S2: S_SETTLE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_zero_wheel_requests(brake=True) at entry&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;settle_count += 1 if peak_speed &amp;lt;= 0.35; else reset&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;when count reached: _verify_gps_endpoint()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="223.0" y="577.525" width="797.2579999999999" height="131.802" />
+        </mxCell>
+        <mxCell id="s3" vertex="1" parent="1" value="&lt;b&gt;S3: S_COMPLETE&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_complete(); completed = True; _release()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="296.45799999999997" y="804.04415" width="650.342" height="84.2633" />
+        </mxCell>
+        <mxCell id="s4" vertex="1" parent="1" value="&lt;b&gt;S4: S_STOP&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;stop(reason); _release()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="1499.715" y="601.2943499999999" width="404.03000000000003" height="84.2633" />
+        </mxCell>
+        <mxCell id="s5" vertex="1" parent="1" value="&lt;b&gt;S5: S_ERROR&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;_fail(exc); _release()&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="1939.5499999999997" y="601.2943499999999" width="373.78000000000003" height="84.2633" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="start" target="s0" value="" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="s0" target="s0" value="no pending straight" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-75" y="0" />
+            <Array as="points">
+              <mxPoint x="1366.0435" y="193.58952499999998" />
+              <mxPoint x="1366.0435" y="247.60447499999998" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="s0" target="s1" value="valid args and shared.begin_task(&amp;#x27;straight&amp;#x27;)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="s1" target="s2" value="not until_wall and in_radius&lt;br&gt;and remaining_m &amp;lt;= _gps_stop_lead_m(tolerance_m)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="s1" target="s1" value="drive guard remains true; no&lt;br&gt;fault" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-102" y="0" />
+            <Array as="points">
+              <mxPoint x="1272.054" y="383.95250000000004" />
+              <mxPoint x="1272.054" y="449.8535" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="s2" target="s3" value="settle_count &amp;gt;= GPS_SETTLE_SAMPLES (= 4)&lt;br&gt;and gps_endpoint_error_mm &amp;lt;= allowable_error_mm" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" parent="1" edge="1" source="s2" target="s2" value="settle_count &amp;lt; 4 and&lt;br&gt;settle_elapsed &amp;lt;= 700 ms" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0670;exitY=0.2500;exitPerimeter=0;entryX=0.0670;entryY=0.7500;entryPerimeter=0;edgeStyle=segmentEdgeStyle;orthogonalLoop=0;rounded=0;">
+          <mxGeometry as="geometry" relative="1" x="0" y="0">
+            <mxPoint as="offset" x="-90" y="0" />
+            <Array as="points">
+              <mxPoint x="206.0" y="610.4754999999999" />
+              <mxPoint x="206.0" y="676.3765" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" parent="1" edge="1" source="s1" target="s4" value="stop(reason) called" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" parent="1" edge="1" source="s1" target="s5" value="drive guard raises" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" parent="1" edge="1" source="s2" target="s5" value="verify raises or settle timeout" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;loopStyle=orthogonalLoopStyle;rounded=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="taskstraight.py: start(), _begin_settle(), _complete(); straight_motion.py: update()&lt;br&gt;S0–S5 match TaskStraight.state constants. Bumper recovery stops the approach externally; until_wall and remaining_m &amp;lt;= 0 without contact is an error. Other error causes include timeouts, direction/overspeed checks, failed endpoint verify, and the CP8 edge guard. Another request can start a new drive after release. A return arrow with both ends on one oval retains that state until the next invocation; entry initialization does not repeat." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="901.308" width="2338.33" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="feedback-block" name="TaskTape._smooth_requests() to ClosedLoop.update(): Feedback Path">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1525" pageHeight="665" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" vertex="1" parent="1" value="TaskTape._smooth_requests() to ClosedLoop.update(): Feedback Path" style="text;html=1;align=left;fontStyle=1;fontSize=21;">
+          <mxGeometry as="geometry" x="18" y="8" width="1443" height="33" />
+        </mxCell>
+        <mxCell id="sense" vertex="1" parent="1" value="&lt;b&gt;LineSensor + IMU&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;centroid_mm, yaw_rate_rad_s()&lt;/font&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="62" y="170" width="232" height="117" />
+        </mxCell>
+        <mxCell id="steer" vertex="1" parent="1" value="&lt;b&gt;TaskTape._smooth_requests()&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;vL = -speed + correction&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;vR = -speed - correction&lt;/font&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="379" y="170" width="259" height="117" />
+        </mxCell>
+        <mxCell id="pi" vertex="1" parent="1" value="&lt;b&gt;ClosedLoop.update() × 2&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;error_now = vel_need - meas&lt;/font&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;clip PI voltage; anti-windup&lt;/font&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="730" y="170" width="260" height="117" />
+        </mxCell>
+        <mxCell id="drive" vertex="1" parent="1" value="&lt;b&gt;MotorDriver + Romi&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;set_voltage(voltage_sat)&lt;/font&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="1091" y="170" width="286" height="117" />
+        </mxCell>
+        <mxCell id="encoder" vertex="1" parent="1" value="&lt;b&gt;EncoderDriver + Observer&lt;/b&gt;&lt;br&gt;&lt;font face=&quot;monospace&quot;&gt;measured/filter/estimate selection&lt;/font&gt;" style="rectangle;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#181818;fontSize=13;">
+          <mxGeometry as="geometry" x="842" y="347" width="347" height="110" />
+        </mxCell>
+        <mxCell id="e0" parent="1" edge="1" source="sense" target="steer" value="mm, rad/s" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.4786;exitPerimeter=0;entryX=0.0000;entryY=0.4786;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="steer" target="pi" value="request (rad/s)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.4786;exitPerimeter=0;entryX=0.0000;entryY=0.4786;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="pi" target="drive" value="volts" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=1.0000;exitY=0.4786;exitPerimeter=0;entryX=0.0000;entryY=0.4786;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="drive" target="encoder" value="position, applied V" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.4371;exitY=1.0000;exitPerimeter=0;entryX=1.0000;entryY=0.5273;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1216" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="encoder" target="pi" value="wheel feedback (rad/s)" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.0000;exitY=0.5364;exitPerimeter=0;entryX=0.2308;entryY=1.0000;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="790" y="406" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="drive" target="sense" value="motion changes offset and yaw" style="html=1;fontFamily=monospace;fontSize=12;endArrow=block;endFill=1;strokeColor=#181818;labelBackgroundColor=#ffffff;exitX=0.4371;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1216" y="110" />
+              <mxPoint x="178" y="110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="caption" vertex="1" parent="1" value="line_sensor.py; tasktape.py: _smooth_requests(); taskmotor.py; ClosedLoop.py; observer.py&lt;br&gt;This is a control block diagram rather than a scheduled task list. Tape uses filtered encoder feedback for PI while the observer still advances. Other modes can use the observer, with low-speed blending in directional drive. GPS uses wheel displacement independently of the feedback value selected by PI." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;">
+          <mxGeometry as="geometry" x="20" y="505" width="1480" height="100" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

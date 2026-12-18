@@ -1,0 +1,21 @@
+=== RUN START ===
+Arina course | mode full | start (100, 800) mm facing +X
+Wheel voltage limit 3.00 V; nominal reference 7.65 V (not measured battery)
+Lane change armed | turn-back yaw gain 2.00
+CP2 handoff | next row 2 | pose (2054.9, 803.5) mm | 40.33 s
+Route handoff | next row 3 | pose (2054.9, 803.5) mm | 44.04 s
+Route handoff | next row 15 | pose (1301.6, 95.4) mm | 93.09 s
+Route handoff | next row 16 | pose (1368.9, 96.0) mm | 127.86 s
+Short result ERROR | row 16
+Reason: memory allocation failed, allocating 136 bytes
+=== STOP SAVED ===
+Result ERROR | row 16 (turn) | pose (1368.9, 96.0) mm | heading -165.1 deg
+Reason: memory allocation failed, allocating 136 bytes
+Error type: MemoryError
+Traceback (most recent call last):
+  File "main.py", line 373, in main
+  File "main.py", line 94, in _attach_motion
+MemoryError: memory allocation failed, allocating 136 bytes
+CP4 lap: complete; 3/3 intermediate gates; 1176 mm at last distance update
+CP4 lap exit heading -165.1 deg
+Last nonzero command (row 15): requested L/R -1.45 / -0.55 rad/s; encoder L/R -1.33 / -0.44 rad/s; output L/R -0.61 / -0.54 V (estimated)

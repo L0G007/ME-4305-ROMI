@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  --ink: #182331;
+  --muted: #475b6c;
+  --paper: #fff;
+  --soft: #f5f7f9;
+  --line: #d8dfe5;
+  --link: #175575;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.63 system-ui, sans-serif; }
+.container { max-width: 72rem; margin: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+.site-header { border-bottom: 1px solid var(--line); background: var(--soft); }
+.site-header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-block: 1rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; font-size: .89rem; }
+.brand { color: var(--ink); font-weight: 750; text-decoration: none; }
+.brand span { color: var(--muted); font-weight: 500; font-size: .82rem; margin-inline-start: .5rem; }
+nav a[aria-current=page] { text-decoration-thickness: 2px; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.skip { position: absolute; top: -5rem; left: 1rem; padding: .65rem; background: white; z-index: 2; }
+.skip:focus { top: .75rem; }
+main { padding-top: 2.2rem; padding-bottom: 4rem; }
+.eyebrow { color: var(--muted); letter-spacing: .075em; font-size: .79rem; font-weight: 700; }
+.subtitle, .byline { color: var(--muted); margin: .45rem 0; }
+.byline { margin-bottom: 1.8rem; }
+.byline span { margin: 0 .25em; }
+h1,h2,h3 { color: var(--ink); line-height: 1.22; }
+h1 { font-size: clamp(1.65rem,5vw,2.48rem); margin: 2rem 0 .8rem; }
+h2 { font-size: 1.37rem; margin: 2.0rem 0 .6rem; }
+h3 { font-size: 1.08rem; margin: 1.6rem 0 .45rem; }
+p, li { max-width: 78ch; }
+article > h1 { border-top: 1px solid var(--line); padding-top: 1rem; }
+article > h1:first-child { border: none; margin-top: 0; padding-top: 0; }
+pre, code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+code { font-size: .88em; overflow-wrap: anywhere; }
+pre { background: var(--soft); border: 1px solid var(--line); padding: 1rem; overflow-x: auto; font-size: .91rem; line-height: 1.48; border-radius: .25rem; }
+pre code { white-space: pre; overflow-wrap: normal; }
+.table-scroll { overflow-x: auto; margin-block: 1rem 1.65rem; }
+table { border-collapse: collapse; text-align: left; width: 100%; min-width: 32rem; font-size: .92rem; }
+th { font-weight: 700; background: var(--soft); }
+td, th { border-bottom: 1px solid var(--line); padding: .6rem .7rem; vertical-align: top; }
+table th:first-child { width: 22%; }
+figure { margin: 1.6rem 0 1.25rem; border: 1px solid var(--line); border-radius: .3rem; overflow: hidden; }
+figure img { display: block; max-width: 100%; max-height: 40rem; width: auto; height: auto; margin: .95rem auto; }
+figure img[src$=".webp"] { max-height: 28rem; }
+figure img[src$="task-diagram.svg"] { width: calc(100% - 1.5rem); }
+figcaption { border-top: 1px solid var(--line); background: var(--soft); padding: .6rem .85rem; color: var(--muted); font-size: .9rem; }
+.figure-link { display: block; }
+.next, .video-list { border-left: 3px solid var(--link); padding: .45rem 1.4rem; background: var(--soft); }
+.site-footer { background: var(--soft); border-top: 1px solid var(--line); color: var(--muted); font-size: .87rem; }
+.site-footer .container { padding-block: .7rem; }
+[hidden] { display: none !important; }
+@media print { .site-header,.site-footer,.skip,.next { display:none; } figure, pre { break-inside:avoid; } body { font-size: 11pt; } a { color: inherit; } }
+
+/* Recordings are individually addressable from the README and timing table. */
+.run-jump, .recording-links {font-size:.94rem;font-weight:600}
+.recordings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.recording {min-width:0;border-top:2px solid var(--link);padding-top:.7rem;scroll-margin-top:1rem}
+.recording h3 {margin:.25rem 0 .75rem;font-size:1.15rem}
+.recording video {width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#151d25}
+.recording p {font-size:.94rem;margin:.6rem 0}
+.recording .media-help {background:var(--soft);padding:.5rem 1rem}
+@media (max-width: 48rem) {.recordings {grid-template-columns:minmax(0,1fr)}}
+@media print {.recording video{display:none}.recording{break-inside:avoid}}
