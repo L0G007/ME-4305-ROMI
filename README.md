@@ -1,11 +1,22 @@
 # WHEELSON | ME 4305 Romi Course Robot
-<img width="2350" height="2331" alt="IMG_6584" src="https://github.com/user-attachments/assets/c528bf42-d7aa-4f2a-8d8a-4a92df07b7ed" />
-
 
 **Team:** Logan Ribarich and Arina Vetrova  
-**Start Here:** [ME 4305 Project Page](https://l0g007.github.io/me4305-romi/) · [Diagrams and Evidence](https://l0g007.github.io/me4305-romi/evidence/index.html) · [Demonstration Videos](https://l0g007.github.io/me4305-romi/evidence/index.html#demonstration-videos)
+**Start Here:** [ME 4305 Project Page](https://l0g007.github.io/ME-4305-ROMI/index.html) · [Diagrams and Evidence](https://l0g007.github.io/ME-4305-ROMI/evidence/index.html) · [Demonstration Videos](https://l0g007.github.io/ME-4305-ROMI/evidence/index.html#demonstration-videos)
 
-WHEELSON is an untethered Romi for the ME 4305 final course. It follows tape with an infrared array, estimates its position from wheel encoders and IMU heading, and uses a physical bumper to detect the garage wall. The course coordinator assigns one maneuver at a time, while two velocity controllers regulate the wheels.
+WHEELSON built an untethered Romi for the ME 4305 final course. It follows tape with an infrared array, estimates its position from wheel encoders and IMU heading, and uses a physical bumper to detect the garage wall. The course coordinator assigns one maneuver at a time, while two velocity controllers regulate the wheels.
+
+## Demonstration Videos
+
+[Watch all four runs on the portfolio](https://l0g007.github.io/ME-4305-ROMI/evidence/index.html#demonstration-videos) or open the MP4s below. Use **View raw** or **Download raw file** if GitHub only displays file details.
+
+| Recording | What to Watch For | MP4 in This Repository |
+| --- | --- | --- |
+| [Official Run](https://l0g007.github.io/ME-4305-ROMI/evidence/index.html#official-run) | Scored attempt: garage recovery and the first CP4A crossing. | [WHEELSON_OfficialRUN.mp4](https://github.com/L0G007/ME-4305-ROMI/blob/main/WHEELSON_OfficialRUN.mp4) |
+| [Practice Run 1](https://l0g007.github.io/ME-4305-ROMI/evidence/index.html#practice-run-1) | First CP4A to CP4D: 1:24 to 1:52 (28 s). | [WHEELSON_1.mp4](https://github.com/L0G007/ME-4305-ROMI/blob/main/WHEELSON_1.mp4) |
+| [Practice Run 2](https://l0g007.github.io/ME-4305-ROMI/evidence/index.html#practice-run-2) | First CP4A to CP4D: 1:31 to 1:58 (27 s). | [WHEELSON_2.mp4](https://github.com/L0G007/ME-4305-ROMI/blob/main/WHEELSON_2.mp4) |
+| [Practice Run 3](https://l0g007.github.io/ME-4305-ROMI/evidence/index.html#practice-run-3) | First CP4A to CP4D: 1:32 to 2:00 (28 s). | [WHEELSON_3.mp4](https://github.com/L0G007/ME-4305-ROMI/blob/main/WHEELSON_3.mp4) |
+
+Practice times start at first motion. The three practice runs missed the cup and reached CP4A a second time. CP5–CP8 were not recorded. [Compare the checkpoint times](https://l0g007.github.io/ME-4305-ROMI/evidence/index.html#video-checkpoint-timings).
 
 ## Course Strategy
 
@@ -13,7 +24,7 @@ Romi launches at CP0, **(100, 800) mm facing +X**, changes tape lanes, and stops
 
 ## What the Runs Showed
 
-The **official demonstration** reached the **first crossing of CP4A**, as reported by the team. All three recorded **practice runs** reached the **second crossing of CP4A**. The table measures only the first pass from CP4A to CP4D, using video time elapsed from first motion.
+The spread in first-pass CP4A–CP4D times was **one second**. That short interval measures only part of the circle; it is not the full lap time.
 
 | Practice Run | First CP4A | First CP4D | CP4A to CP4D |
 | --- | ---: | ---: | ---: |
@@ -49,7 +60,7 @@ The [onboard practice report](docs/evidence/run-report.txt) records **all three 
 - [Evidence Source Index](docs/evidence/README.md): board log, three practice timing records, historical Lab 0x09 profiler snapshot, and the script that extracts the report results.
 - [Editable Draw.io Diagrams](docs/evidence/diagram-source/Romi_Final_Diagrams.drawio): task and state diagrams with callable names that match the firmware.
 - [Firmware SHA-256 Manifest](FIRMWARE_SHA256.txt): hashes of the **28 archived firmware and configuration files**.
-- [Trial Spreadsheet Instructions](trials/SHEET_ENTRY.md): recorded checkpoint entries and timing convention.
+- [Checkpoint Times](docs/evidence/checkpoint-times.csv): the three recorded trials, cup outcomes and video links.
 
 To reproduce the evidence summary on a computer with Python 3, run from the repository root:
 

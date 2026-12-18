@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1435" height="625" viewBox="0 0 1435 625" role="img" aria-labelledby="title">
+<title id="title">Final Runtime Task Diagram</title>
+<rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#181818"/></marker></defs>
+<rect x="38" y="32" width="290" height="132" fill="white" stroke="#181818" stroke-width="1.8"/>
+<line x1="38" y1="70" x2="328" y2="70" stroke="#181818" stroke-width="1.8"/>
+<text x="183.0" y="57" font-family="DejaVu Sans" font-size="19" font-weight="bold" fill="#181818" text-anchor="middle">SwitchDriver._callback()</text>
+<text x="183.0" y="95" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">PER: N/A (enabled edge)</text>
+<text x="183.0" y="118" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">PRI: hardware interrupt</text>
+<text x="183.0" y="141" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">Bumper Input (PC12)</text>
+<rect x="489" y="32" width="360" height="132" fill="white" stroke="#181818" stroke-width="1.8"/>
+<line x1="489" y1="70" x2="849" y2="70" stroke="#181818" stroke-width="1.8"/>
+<text x="669.0" y="57" font-family="DejaVu Sans" font-size="19" font-weight="bold" fill="#181818" text-anchor="middle">poll_wall()</text>
+<text x="669.0" y="95" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">PER: 10 ms</text>
+<text x="669.0" y="118" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">PRI: normal scan 1</text>
+<text x="669.0" y="141" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">TaskWall.update() + User Button</text>
+<rect x="38" y="345" width="290" height="133" fill="white" stroke="#181818" stroke-width="1.8"/>
+<line x1="38" y1="383" x2="328" y2="383" stroke="#181818" stroke-width="1.8"/>
+<text x="183.0" y="370" font-family="DejaVu Sans" font-size="19" font-weight="bold" fill="#181818" text-anchor="middle">update_pose()</text>
+<text x="183.0" y="408" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">PER: 20 ms</text>
+<text x="183.0" y="431" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">PRI: normal scan 2</text>
+<text x="183.0" y="454" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">GPS.update()</text>
+<rect x="489" y="345" width="360" height="133" fill="white" stroke="#181818" stroke-width="1.8"/>
+<line x1="489" y1="383" x2="849" y2="383" stroke="#181818" stroke-width="1.8"/>
+<text x="669.0" y="370" font-family="DejaVu Sans" font-size="19" font-weight="bold" fill="#181818" text-anchor="middle">steer()</text>
+<text x="669.0" y="408" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">PER: 20 ms</text>
+<text x="669.0" y="431" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">PRI: normal scan 3</text>
+<text x="669.0" y="454" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">next(steering_steps[name])</text>
+<rect x="1021" y="345" width="374" height="133" fill="white" stroke="#181818" stroke-width="1.8"/>
+<line x1="1021" y1="383" x2="1395" y2="383" stroke="#181818" stroke-width="1.8"/>
+<text x="1208.0" y="370" font-family="DejaVu Sans" font-size="19" font-weight="bold" fill="#181818" text-anchor="middle">TaskMotor.velocity_control()</text>
+<text x="1208.0" y="408" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">PER: 10 ms</text>
+<text x="1208.0" y="431" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">PRI: first when due; L then R</text>
+<text x="1208.0" y="454" font-family="DejaVu Sans" font-size="17"  fill="#181818" text-anchor="middle">drive_left() + right_task.velocity_control()</text>
+<polyline points="328,104 489,104" fill="none" stroke="#181818" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="408" y="75" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">WallEventQueue</text>
+<text x="408" y="92" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">FIFO&lt;uint16&gt;[16]</text>
+<polyline points="622,164 622,239 207,239 207,345" fill="none" stroke="#181818" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="416" y="204" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">SharedData.wall, wall_pressed</text>
+<text x="416" y="221" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">bool, bool</text>
+<polyline points="328,407 489,407" fill="none" stroke="#181818" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="408" y="326" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">requested_task</text>
+<text x="408" y="343" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">str | None</text>
+<text x="408" y="360" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">requested_args</text>
+<text x="408" y="377" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">dict | None</text>
+<text x="408" y="394" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">pose / yaw (float)</text>
+<polyline points="489,460 328,460" fill="none" stroke="#181818" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="408" y="482" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">last_started_task</text>
+<text x="408" y="499" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">str | None</text>
+<text x="408" y="516" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">running / completed</text>
+<text x="408" y="533" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">bool</text>
+<polyline points="849,407 1021,407" fill="none" stroke="#181818" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="935" y="341" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">MotorData per wheel</text>
+<text x="935" y="358" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">velocity_setpoint</text>
+<text x="935" y="375" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">float (rad/s)</text>
+<text x="935" y="392" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">brake_at_zero: bool</text>
+<polyline points="1021,460 849,460" fill="none" stroke="#181818" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="935" y="482" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">measured_speed_rad_s</text>
+<text x="935" y="499" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">estimated_speed_rad_s</text>
+<text x="935" y="516" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">limited_voltage_V</text>
+<text x="935" y="533" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">float fields</text>
+<polyline points="1204,478 1204,575 160,575 160,478" fill="none" stroke="#181818" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="710" y="537" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">Observer.get_displacement_rad(): float</text>
+<text x="710" y="554" font-family="DejaVu Sans Mono" font-size="13"  fill="#181818" text-anchor="middle">Observer.position_rad: float; measured_speed_rad_s: float</text>
+</svg>
