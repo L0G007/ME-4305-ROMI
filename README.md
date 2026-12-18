@@ -1,3 +1,6 @@
+<img width="2350" height="2331" alt="IMG_6584" src="https://github.com/user-attachments/assets/068661d9-72c5-429c-b5ef-0cfeb009bfea" />
+
+
 # Romi autonomous track robot · ME 4305
 
 **Portfolio:** [ME 4305 project page](https://l0g007.github.io/me4305-romi/)
