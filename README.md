@@ -5,7 +5,7 @@
 
 **Portfolio:** [ME 4305 project page](https://l0g007.github.io/me4305-romi/)
 
-Logan Ribarich and Arina built a differential-drive robot for the ME 4305 final course. It combines wheel encoder and IMU dead reckoning with tape sensing and a physical wall switch. The official run reached the first crossing of CP4A, as reported by the team. The three practice recordings reached the second CP4A crossing. A saved hardware report shows a completed circle and a memory allocation error while loading the next pivot. CP5–CP8 are programmed; this release has no demonstrated full course finish.
+Logan Ribarich and Arina Vetrova built a differential-drive robot for the ME 4305 final course. It combines wheel encoder and IMU dead reckoning with tape sensing and a physical wall switch. The official run reached the first crossing of CP4A, as reported by the team. The three practice recordings reached the second CP4A crossing. A saved hardware report shows a completed circle and a memory allocation error while loading the next pivot. CP5–CP8 are programmed; this release has no demonstrated full course finish.
 
 ## Run the archived firmware
 
