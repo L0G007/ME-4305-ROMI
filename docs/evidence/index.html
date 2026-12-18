@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Team WHEELSON's Romi route strategy, implementation, diagrams and verification evidence.">
+<title>Diagrams and Evidence | WHEELSON · ME 4305</title>
+<link rel="stylesheet" href="../memo.css">
+<script defer src="../project-data.js"></script>
+<script defer src="../video-links.js"></script>
+</head>
+<body>
+<a class="skip" href="#contents">Skip to content</a>
+<header class="site-header">
+<div class="container">
+<a class="brand" href="../index.html">WHEELSON <span>ME 4305 · TP 0x03</span></a>
+<nav aria-label="Portfolio Sections">
+<a href="../index.html#project-and-strategy">Project and Strategy</a>
+<a href="../index.html#theory-and-implementation">Theory and Implementation</a>
+<a href="../evidence/index.html" aria-current="page">Diagrams and Evidence</a>
+<a class="repo" href="https://github.com/L0G007/me4305-romi">GitHub Repository</a>
+</nav>
+</div>
+</header>
+<main id="contents" class="container">
+
+<article><h1 id="diagrams-and-evidence">Diagrams and Evidence</h1>
+<h2 id="course-map-and-control-diagrams">Course Map and Control
+Diagrams</h2>
+<p>The map shows programmed coordinates and the intended path. It is not
+a measured trajectory. Each task box is named for a callable in the
+firmware. The bumper pin PC12 and user button B1 are inputs, and B1 is
+handled by an existing callback rather than by a separate scheduled
+task. <code>PER</code> is the configured release period and
+<code>PRI</code> describes the actual dispatch precedence. Ovals show
+state actions; arrow labels show guards. A loop that returns to the same
+oval means the state is retained across scheduled calls or relevant
+events. It does not rerun entry initialization. Where a single function
+uses branches instead of a numerical state, the S-labels describe those
+branches.</p>
+<figure>
+<a href="figures/course-map.svg" class="figure-link" aria-label="Figure 2. Course Map. Programmed checkpoints and schematic paths. The saved log verified the lap through the second CP4A crossing; the route from row 16 onward is design intent."><img src="figures/course-map.svg" alt="Figure 2. Course Map. Programmed checkpoints and schematic paths. The saved log verified the lap through the second CP4A crossing; the route from row 16 onward is design intent." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 2. Course Map. Programmed
+checkpoints and schematic paths. The saved log verified the lap through
+the second CP4A crossing; the route from row 16 onward is design
+intent.</figcaption>
+</figure>
+<figure>
+<a href="figures/task-diagram.svg" class="figure-link" aria-label="Figure 3. Final Runtime Task Diagram."><img src="figures/task-diagram.svg" alt="Figure 3. Final Runtime Task Diagram." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 3. Final Runtime Task
+Diagram.</figcaption>
+</figure>
+<p>PER gives a release target. PRI gives the real dispatch policy: the
+wheel pair runs first when due; the other jobs are checked in the listed
+scan order if due and there is slack. An overdue job may run after the
+wheel pair; urgent GC can defer the scan. PC12 is GPIO Port C, pin 12,
+the bumper input. B1 is the blue Nucleo user button. The hardware
+interrupt dispatches SwitchDriver._callback(); poll_wall() also reads
+B1. The matching state diagrams appear in the evidence section.</p>
+<figure>
+<a href="figures/wall-isr-std.svg" class="figure-link" aria-label="Figure 4. SwitchDriver._callback(): Bumper Interrupt and Debounce."><img src="figures/wall-isr-std.svg" alt="Figure 4. SwitchDriver._callback(): Bumper Interrupt and Debounce." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 4. SwitchDriver._callback():
+Bumper Interrupt and Debounce.</figcaption>
+</figure>
+<p>Diagram states describe an ISR invocation and the time between calls.
+PC12 is configured for rising and falling edges. Bit 4 is 1 for release
+and 0 for press. The queue is preallocated; put() returns False if full,
+and the ISR does not retry. Two debounce passes, advanced by
+TaskWall.update(), reenable the interrupt. A return arrow with both ends
+on one oval retains that state until the next invocation; entry
+initialization does not repeat.</p>
+<figure>
+<a href="figures/wall-poll-std.svg" class="figure-link" aria-label="Figure 5. poll_wall(): Bumper Poll and User Button Stop."><img src="figures/wall-poll-std.svg" alt="Figure 5. poll_wall(): Bumper Poll and User Button Stop." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 5. poll_wall(): Bumper Poll and
+User Button Stop.</figcaption>
+</figure>
+<p>States describe one scheduled invocation. When pressed is true,
+contact may be detected from the physical level even while the ISR is
+masked. get_nowait() protects its pop by masking IRQs. Debounce service
+advances only after ticks_diff(now, last_debounce_ms) &gt;= 30.
+GPS.service_contact() runs in this callback, so contact handling does
+not wait for the next pose tick. contact = pressed or (event is not None
+and (event &amp; 0x10) == 0). A clear interval of at least 30 ms rearms
+the latch.</p>
+<figure>
+<a href="figures/gps-route-std.svg" class="figure-link" aria-label="Figure 6. GPS.update(): Pose and Route Dispatch."><img src="figures/gps-route-std.svg" alt="Figure 6. GPS.update(): Pose and Route Dispatch." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 6. GPS.update(): Pose and Route
+Dispatch.</figcaption>
+</figure>
+<p>For the running state, read the outgoing guards in firmware if/elif
+order: recovery, contact, active action, available row, otherwise
+segment done. _motion_done() waits for the correct task to claim its
+request, then checks completion or tape/settle guards. A request
+unclaimed after 1000 ms is an error. Completed stops the loaded segment
+only; main() handles phase loading separately. S1–S3 each return after
+one call; the self-loop is the next scheduled invocation while running.
+Any exception from S0–S3 takes S5. A return arrow with both ends on one
+oval retains that state until the next invocation; entry initialization
+does not repeat.</p>
+<figure>
+<a href="figures/steering-dispatch-std.svg" class="figure-link" aria-label="Figure 7. steer(): Behavior Generator Dispatch."><img src="figures/steering-dispatch-std.svg" alt="Figure 7. steer(): Behavior Generator Dispatch." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 7. steer(): Behavior Generator
+Dispatch.</figcaption>
+</figure>
+<p>One generator per service call. The owner takes precedence over a
+pending request. last_wheels is the diagnostic snapshot read before
+calling the generator; it is not a sampled time series. See TaskIMU,
+TaskTape, TaskTurn and straight_motion for the behavior-specific
+states.</p>
+<figure>
+<a href="figures/motor-std.svg" class="figure-link" aria-label="Figure 8. TaskMotor.velocity_control(): Wheel Service."><img src="figures/motor-std.svg" alt="Figure 8. TaskMotor.velocity_control(): Wheel Service." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 8. TaskMotor.velocity_control():
+Wheel Service.</figcaption>
+</figure>
+<p>States are code blocks in one motor callback, not a state attribute.
+The scheduler invokes left then right. The left wrapper rejects driving
+if pose or steering updates are stale for more than 150 ms. In S1 a zero
+effort holds an already enabled driver only when brake_at_zero is set.
+The observer is updated after either voltage path; an external stop()
+disables the driver and resets PI.</p>
+<figure>
+<a href="figures/start-stop-std.svg" class="figure-link" aria-label="Figure 9. main(): Startup, Phase Loading, and Shutdown."><img src="figures/start-stop-std.svg" alt="Figure 9. main(): Startup, Phase Loading, and Shutdown." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 9. main(): Startup, Phase Loading,
+and Shutdown.</figcaption>
+</figure>
+<p>This is the main program supervisor, outside the periodic task list.
+wait_for_b1() requires stable False, True, then False, 30 ms for each.
+When a segment finishes, the chassis is stopped before the next
+attachment. The practice report records a MemoryError importing TaskTurn
+at the row 16 handoff; no request for that pivot was issued. Continue
+uses gps.continue_route(…) and preserves pose; it does not call
+gps.start() again.</p>
+<figure>
+<a href="figures/lane-std.svg" class="figure-link" aria-label="Figure 10. TaskIMU.update(): Mapped Lane Change."><img src="figures/lane-std.svg" alt="Figure 10. TaskIMU.update(): Mapped Lane Change." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 10. TaskIMU.update(): Mapped Lane
+Change.</figcaption>
+</figure>
+<p>S0 and S5 are inherited TaskTape states. The plotted full-mode
+request uses lane_change=True, departure waypoint (400, 800) mm and
+reacquire Y=600 mm. The code’s projected map gate, not its 800 ms
+fallback, activates DEPART. The capture counter requires
+in_capture_zone, separated, |relative_heading| &lt;= 0.42 rad, and valid
+centroid. Exceptions from any running state go to DONE via
+stop(‘error’). A return arrow with both ends on one oval retains that
+state until the next invocation; entry initialization does not
+repeat.</p>
+<figure>
+<a href="figures/slalom-gap-std.svg" class="figure-link" aria-label="Figure 11. TaskTape.update(): Tape Following and Gap Capture."><img src="figures/slalom-gap-std.svg" alt="Figure 11. TaskTape.update(): Tape Following and Gap Capture." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 11. TaskTape.update(): Tape
+Following and Gap Capture.</figcaption>
+</figure>
+<p>FOLLOW_TARGET is also used for the CP4 lap. For the planned gap, use
+course_return’s heading/corridor guards and require gap_saw_white before
+counting hits at x &lt;= GAP_TAPE_START_WINDOW_M (1.200 m). In S4, loss
+recovery is an inner code branch (120 ms centered, 420 ms at edge); it
+is not another TaskTape.state. The archived run did not execute the CP5
+gap. A return arrow with both ends on one oval retains that state until
+the next invocation; entry initialization does not repeat.</p>
+<figure>
+<a href="figures/circle-std.svg" class="figure-link" aria-label="Figure 12. course_return.poll_lap(): Circle Gates and Braking."><img src="figures/circle-std.svg" alt="Figure 12. course_return.poll_lap(): Circle Gates and Braking." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 12. course_return.poll_lap():
+Circle Gates and Braking.</figcaption>
+</figure>
+<p>Each gate increment requires task.state == FOLLOW_TARGET,
+task.on_line, radius &lt;= 85 mm and |wrapped heading error| &lt;= 50°.
+Gate references are north (B), east (C), south (D). These are control
+phases indexed by lap_gate_count, not separate TaskTape constants.
+Aborts include distance &gt;= 1.48 m, lack of progress, tape loss,
+timeouts, and failed final position check. A return arrow with both ends
+on one oval retains that state until the next invocation; entry
+initialization does not repeat.</p>
+<figure>
+<a href="figures/garage-wall-std.svg" class="figure-link" aria-label="Figure 13. GPS._service_wall(): Garage Wall Recovery."><img src="figures/garage-wall-std.svg" alt="Figure 13. GPS._service_wall(): Garage Wall Recovery." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 13. GPS._service_wall(): Garage
+Wall Recovery.</figcaption>
+</figure>
+<p>The block is driven by GPS.recovery. The approach straight request
+has until_wall=True, a 400 mm distance bound, and 2.0 rad/s cap.
+Unexpected or repeated contact faults the full-run logic. A held bumper
+at motion completion, a bad backup endpoint, and a settle timeout also
+fault. The firmware calls GPS._service_wall() on this route; do not
+substitute the alternative helper. ¹ Options are shown inline for space;
+_request() actually receives an argument dict and now. A return arrow
+with both ends on one oval retains that state until the next invocation;
+entry initialization does not repeat.</p>
+<figure>
+<a href="figures/pivot-std.svg" class="figure-link" aria-label="Figure 14. TaskTurn.update(): Relative Heading Control."><img src="figures/pivot-std.svg" alt="Figure 14. TaskTurn.update(): Relative Heading Control." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 14. TaskTurn.update(): Relative
+Heading Control.</figcaption>
+</figure>
+<p>S0–S4 match TaskTurn.state constants. The trim/brake logic runs
+inside S1. prev_heading denotes heading_previous_rad. settle_ok means
+in_tolerance, abs(yaw_rate) &lt;= 2°/s, and wheel_speed &lt;= 0.45
+rad/s. If any test fails the timer is reset. Another claimed request can
+start a new turn after release. A return arrow with both ends on one
+oval retains that state until the next invocation; entry initialization
+does not repeat.</p>
+<figure>
+<a href="figures/straight-std.svg" class="figure-link" aria-label="Figure 15. TaskStraight.update(): Straight Drive and Endpoint Verification."><img src="figures/straight-std.svg" alt="Figure 15. TaskStraight.update(): Straight Drive and Endpoint Verification." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 15. TaskStraight.update():
+Straight Drive and Endpoint Verification.</figcaption>
+</figure>
+<p>S0–S5 match TaskStraight.state constants. Bumper recovery stops the
+approach externally; until_wall and remaining_m &lt;= 0 without contact
+is an error. Other error causes include timeouts, direction/overspeed
+checks, failed endpoint verify, and the CP8 edge guard. Another request
+can start a new drive after release. A return arrow with both ends on
+one oval retains that state until the next invocation; entry
+initialization does not repeat.</p>
+<figure>
+<a href="figures/feedback-block.svg" class="figure-link" aria-label="Figure 16. TaskTape._smooth_requests() to ClosedLoop.update(): Feedback Path."><img src="figures/feedback-block.svg" alt="Figure 16. TaskTape._smooth_requests() to ClosedLoop.update(): Feedback Path." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 16. TaskTape._smooth_requests() to
+ClosedLoop.update(): Feedback Path.</figcaption>
+</figure>
+<p>This is a control block diagram rather than a scheduled task list.
+Tape uses filtered encoder feedback for PI while the observer still
+advances. Other modes can use the observer, with low-speed blending in
+directional drive. GPS uses wheel displacement independently of the
+feedback value selected by PI.</p>
+<p><a href="diagram-source/Romi_Final_Diagrams.drawio">Editable Draw.io
+source</a> · <a href="sources.html">Diagram generation and evidence
+inputs</a></p>
+<h2 id="evidence-sources-and-time-bases">Evidence Sources and Time
+Bases</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Record</th>
+<th>Provenance and use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>run-report.txt</code></td>
+<td>Original board-produced practice report saved with the final
+Thursday archive workflow; records scheduler-clock handoffs, lap state,
+actual traceback and one command sample.</td>
+</tr>
+<tr class="even">
+<td><code>checkpoint-times.csv</code></td>
+<td>Team-entered first-passage times from three practice videos. Each
+starts its clock at first visible motion. Unreached checkpoints are
+blank.</td>
+</tr>
+<tr class="odd">
+<td><code>lab09-step6-profiler.txt</code></td>
+<td>Earlier Lab 0x09 12 rad/s observer-PI trial, retained as historical
+timing evidence and clearly separated from the final route.</td>
+</tr>
+<tr class="even">
+<td><code>audit_run.py</code> and <code>audit_run_output.txt</code></td>
+<td>Deterministic desktop parser and actual output. The script reads
+only the supplied evidence and does not run firmware or simulate a
+lap.</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="what-the-robot-actually-reported">What the Robot Actually
+Reported</h2>
+<p>Selected verbatim lines from the board report:</p>
+<pre class="text"><code>Route handoff | next row 15 | pose (1301.6, 95.4) mm | 93.09 s
+Route handoff | next row 16 | pose (1368.9, 96.0) mm | 127.86 s
+Result ERROR | row 16 (turn) | pose (1368.9, 96.0) mm | heading -165.1 deg
+Reason: memory allocation failed, allocating 136 bytes
+Error type: MemoryError
+Traceback (most recent call last):
+  File "main.py", line 373, in main
+  File "main.py", line 94, in _attach_motion
+MemoryError: memory allocation failed, allocating 136 bytes
+CP4 lap: complete; 3/3 intermediate gates; 1176 mm at last distance update
+CP4 lap exit heading -165.1 deg</code></pre>
+<p>In the archived source, the line at the bottom of the traceback is
+<code>from taskturn import TaskTurn</code>. It precedes the registration
+of the new turn and the call that resumes GPS. The report also labels
+its last nonzero request <strong>row 15</strong>, with requested L/R
+−1.45/−0.55 rad/s, measured L/R −1.33/−0.44 rad/s and estimated output
+−0.61/−0.54 V. This one snapshot is consistent with the circle task
+being the last task to command motion. It is not a row 16 sample, a
+speed-error average, or a measurement of supply voltage.</p>
+<h2 id="video-checkpoint-timings">Video Checkpoint Timings</h2>
+<figure>
+<a href="figures/practice-checkpoint-times.svg" class="figure-link" aria-label="Figure 17. First-Passage Circle Timings. From CP4A to CP4D the three practice trials took 28, 27 and 28 seconds."><img src="figures/practice-checkpoint-times.svg" alt="Figure 17. First-Passage Circle Timings. From CP4A to CP4D the three practice trials took 28, 27 and 28 seconds." loading="lazy">
+</a><figcaption aria-hidden="true">Figure 17. First-Passage Circle Timings.
+From CP4A to CP4D the three practice trials took 28, 27 and 28
+seconds.</figcaption>
+</figure>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr class="header">
+<th>Run</th>
+<th>CP1</th>
+<th>CP2</th>
+<th>CP3</th>
+<th>CP4A, first</th>
+<th>CP4B</th>
+<th>CP4C</th>
+<th>CP4D</th>
+<th>A to D</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0:13</td>
+<td>0:30</td>
+<td>1:16</td>
+<td>1:24</td>
+<td>1:33</td>
+<td>1:42</td>
+<td>1:52</td>
+<td>28 s</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>0:14</td>
+<td>0:37</td>
+<td>1:22</td>
+<td>1:31</td>
+<td>1:40</td>
+<td>1:48</td>
+<td>1:58</td>
+<td>27 s</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>0:16</td>
+<td>0:40</td>
+<td>1:24</td>
+<td>1:32</td>
+<td>1:41</td>
+<td>1:50</td>
+<td>2:00</td>
+<td>28 s</td>
+</tr>
+</tbody>
+</table>
+</div><p>CP0 is 0:00 for each row. Only the <strong>first</strong> crossings
+are tabulated for CP4A–CP4D; the recorded second crossing of A is
+qualitative evidence of lap completion. CP5–CP8 have no entries. Each
+run reports the cup was missed; these are not penalty-adjusted finish
+records. The scoring record and video clips belong to distinct runs.
+<strong>Official Demo</strong> shows the scored attempt.
+<strong>Practice Run 1</strong>, <strong>Practice Run 2</strong>, and
+<strong>Practice Run 3</strong> support the elapsed times above; look
+for the first CP4A–CP4D passes and, when visible, the second CP4A
+crossing.</p>
+<h2 id="scheduler-timing-evidence">Scheduler Timing Evidence</h2>
+<p>The earlier Lab 0x09 trial profile reports nominal 10.0 ms periods
+for the left and right motor tasks. It lists left maximum duration
+<strong>9.965 ms</strong> and right maximum latency <strong>9.809
+ms</strong>. These are separate measurements and should not be added as
+a simultaneous wheel-pair execution time. The profile helps explain why
+the final scheduler protects a paired release and measures wheel gaps,
+but it is not proof that the course run met every release target. The
+final board report supports route and fault conclusions. The supplied
+file ends after the row 15 command snapshot and does not include a
+complete timing footer, so no final-course jitter distribution is
+available.</p>
+<h2 id="reproduce-the-extracted-results">Reproduce the Extracted
+Results</h2>
+<pre class="sh"><code>python3 audit_run.py run-report.txt checkpoint-times.csv</code></pre>
+<p>Actual output from the review’s supplied files:</p>
+<pre class="text"><code>Firmware handoffs (scheduler clock)
+  next row  2:  40.33 s   pose (2054.9, 803.5) mm
+  next row  3:  44.04 s   pose (2054.9, 803.5) mm
+  next row 15:  93.09 s   pose (1301.6, 95.4) mm
+  next row 16: 127.86 s   pose (1368.9, 96.0) mm
+  row 15 to row 16 markers: 34.77 s
+  Result ERROR | row 16 (turn) | pose (1368.9, 96.0) mm | heading -165.1 deg
+  Error type: MemoryError
+  CP4 lap: complete; 3/3 intermediate gates; 1176 mm at last distance update
+  CP4 lap exit heading -165.1 deg
+Practice spreadsheet (first-motion clock)
+  run 1: first CP4A to CP4D = 28 s; blank: CP5, CP6, CP7, CP8
+  run 2: first CP4A to CP4D = 27 s; blank: CP5, CP6, CP7, CP8
+  run 3: first CP4A to CP4D = 28 s; blank: CP5, CP6, CP7, CP8</code></pre>
+<p>The <a href="run-report.txt">original board report</a>, <a href="checkpoint-times.csv">trial data</a>, <a href="lab09-step6-profiler.txt">profiler snapshot</a>, <a href="audit_run.py">analysis script</a>, and <a href="audit_run_output.txt">actual parser output</a> are retained in the
+evidence folder. The <a href="sources.html">evidence source index</a>
+explains how to regenerate the figures and output.</p>
+<h2 id="results-and-next-verification">Results and Next
+Verification</h2>
+<p>The row 15 to row 16 handoff markers are <strong>34.77 s
+apart</strong> on the scheduler clock. That interval spans controller
+setup and the run until the following handoff; it is not a separately
+instrumented lap duration. The later diagnostic pose is about 69 mm from
+map CP4A, within the 85 mm configured final lap radius. This is a
+consistency check on the onboard estimate and guard, not an independent
+measurement of chassis position.</p>
+<p>The most useful follow-up is a stopped CP4 handoff test. In a
+diagnostic build, record the heap before and after clearing modules and
+collecting, then import <code>taskturn</code> separately from
+<code>taskstraight</code>. Record the first successful row 16 claim and
+log its measured heading and settled pose. After the pivot is
+repeatable, validate gap acquisition and reverse braking as individual
+maneuvers before attempting a complete run. Keep new results identified
+by firmware version and test conditions so they cannot be mistaken for
+this submission’s demonstration.</p>
+<section id="demonstration-videos">
+<h2>Demonstration Videos</h2>
+<ul class="video-list">
+<li><a data-video="official" hidden>Official Demo</a><span data-video-label="official">Official Demo</span> · Scored attempt reported through the first CP4A crossing.</li>
+<li><a data-video="run1" hidden>Practice Run 1</a><span data-video-label="run1">Practice Run 1</span> · First CP4A to CP4D: 28 s.</li>
+<li><a data-video="run2" hidden>Practice Run 2</a><span data-video-label="run2">Practice Run 2</span> · First CP4A to CP4D: 27 s.</li>
+<li><a data-video="run3" hidden>Practice Run 3</a><span data-video-label="run3">Practice Run 3</span> · First CP4A to CP4D: 28 s.</li>
+</ul>
+</section><h2 id="references-and-source-notes">References and Source Notes</h2>
+<ul>
+<li>Final firmware: <a href="https://github.com/L0G007/me4305-romi">project repository</a>,
+with the observer, motion tasks, and configuration under
+<code>firmware/</code>.</li>
+<li>Diagram conventions: ME 4305 state-transition example, task-diagram
+lecture reference, Lab 0x02 state transitions, Lab 0x05 task diagram,
+and the team’s term-project planning figures. The updated editable
+source adopts actual final-call structure and preserves the class
+notation.</li>
+<li>Project scope and evidence requirements: <a href="https://canvas.calpoly.edu/courses/192460/assignments/1777300">TP
+0x03 submission instructions</a>; track strategy from TP 0x01.</li>
+<li>Hardware references: <a href="https://spluttflob.github.io/ME405-Support/shoe_info.html">Shoe of
+Brian carrier board</a> and <a href="https://www.st.com/en/evaluation-tools/nucleo-l476rg.html">STMicroelectronics
+NUCLEO-L476RG</a>.</li>
+</ul>
+</article>
+</main>
+<footer class="site-footer"><div class="container">
+<p>WHEELSON · Logan Ribarich and Arina Vetrova</p>
+<p><a href="https://github.com/L0G007/me4305-romi">GitHub Repository</a> · <a href="../evidence/sources.html">Evidence Source Index</a></p>
+</div></footer>
+</body>
+</html>
